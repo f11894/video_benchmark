@@ -17,7 +17,7 @@ for bddata_path in bddata_list:
 
 empty = ['']
 BitDepth_array = ['8bit', '10bit', 'Unspecified']
-header = ['Filename', 'bitrate', 'bpp', 'PSNR_Y', 'PSNR_Average', 'SSIM_Y', 'SSIM_All', 'VMAF', 'XPSNR_Y', 'fps', 'Sec', 'CommandLine']
+header = ['Filename', 'bitrate', 'bpp', 'PSNR_Y', 'PSNR_Average', 'SSIM_Y', 'SSIM_All', 'VMAF', 'XPSNR_Y', 'SSIMULACRA2', 'fps', 'Sec', 'CommandLine']
 files = os.listdir(sys.argv[1])
 files_dir = [f for f in files if os.path.isdir(os.path.join(sys.argv[1], f))]
 for BitDepth in BitDepth_array:
@@ -32,7 +32,7 @@ for BitDepth in BitDepth_array:
         sum_value = np.zeros(1)
         csv_list2 = glob.glob('*/*' + csv_name + '_(' + BitDepth + ').csv')
         for path in csv_list2:
-            data = np.loadtxt(path,comments='#' ,delimiter=',', skiprows=1, usecols=(1,2,3,4,5,6,7,8,9,10), encoding='utf-8')
+            data = np.loadtxt(path,comments='#' ,delimiter=',', skiprows=1, usecols=(1,2,3,4,5,6,7,8,9,10,11), encoding='utf-8')
             print('Import   ' + path)
             sum_value = sum_value + data
             csv_Num = csv_Num + 1
@@ -48,7 +48,7 @@ for BitDepth in BitDepth_array:
             h = next(csv.reader(f))
             for c in csv.reader(f):
                 with open(DataSetName + '_benchmark_log/' + DataSetName + '_' + codec_name + '_(' + BitDepth + ').bddata', mode='a') as bddata:
-                    bddata.write('(\'' + codec_name + '\', ' + c[10] + ', \'' + csv_suffix + '\', 0, ' + c[1] + ', ' + c[7] + ', ' + c[3] + ', ' + c[5] + ', ' + c[8] + '),')
+                    bddata.write('(\'' + codec_name + '\', ' + c[11] + ', \'' + csv_suffix + '\', 0, ' + c[1] + ', ' + c[7] + ', ' + c[3] + ', ' + c[5] + ', ' + c[8] + ', ' + c[9] + '),')
 
 for bddata_path in bddata_list:
     with open(bddata_path , mode='a') as bddata:
