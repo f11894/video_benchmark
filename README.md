@@ -17,7 +17,7 @@ Example: video_benchmark.bat -codec x264 -i input.y4m -o output.mp4 -cmd "--crf 
   -codec               the following encoders
                        x264
                        x265
-                       QSVEncV
+                       QSVEncC
                        VCEEncC
                        NVEncC
                        FFmpeg
