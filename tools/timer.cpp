@@ -20,10 +20,10 @@
       	 ss << argv[i] << L" ";
       }
     std::wcout << ss.str().c_str() << L"\n" << std::endl;
-    auto startTime = std::chrono::system_clock::now();
+    auto startTime = std::chrono::steady_clock::now();
     ss2 << L"\"" << ss.str().c_str() << L"\"";
     _wsystem(ss2.str().c_str());
-    auto endTime = std::chrono::system_clock::now();
+    auto endTime = std::chrono::steady_clock::now();
     auto timeSpan = endTime - startTime;
     std::wcout << L"TotalMilliseconds : " << std::chrono::duration_cast<std::chrono::milliseconds>(timeSpan).count() << std::endl;
     return 0;
