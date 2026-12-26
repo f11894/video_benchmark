@@ -1,0 +1,56 @@
+name: Build Python Tools
+
+on:
+  push:
+    paths:
+      - "tools/plot.py"
+      - "tools/csv_ave.py"
+      - ".github/workflows/build-python-tools.yml"
+  pull_request:
+    paths:
+      - "tools/plot.py"
+      - "tools/csv_ave.py"
+      - ".github/workflows/build-python-tools.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: リポジトリをチェックアウト
+        uses: actions/checkout@v4
+
+      - name: Pythonをセットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 必要なパッケージをインストール
+        shell: cmd
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyinstaller numpy matplotlib adjustText
+          if errorlevel 1 exit /b 1
+
+      - name: plot.pyをEXE化
+        shell: cmd
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --noconsole --name plot --distpath build --workpath build\work --specpath build tools\plot.py
+          if errorlevel 1 exit /b 1
+
+      - name: csv_ave.pyをEXE化
+        shell: cmd
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --name csv_ave --distpath build --workpath build\work --specpath build tools\csv_ave.py
+          if errorlevel 1 exit /b 1
+
+      - name: ビルド成果物をアップロード
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-benchmark-python-tools-windows-x64
+          path: |
+            build/plot.exe
+            build/csv_ave.exe
+          if-no-files-found: error
+          retention-days: 30
