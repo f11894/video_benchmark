@@ -11,10 +11,6 @@ exist_dir = os.path.isdir(DataSetName + '_benchmark_log')
 if not exist_dir:
     os.mkdir(DataSetName + '_benchmark_log')
 
-bddata_list = glob.glob(DataSetName + '_benchmark_log/*.bddata')
-for bddata_path in bddata_list:
-	os.remove(bddata_path)
-
 empty = ['']
 BitDepth_array = ['8bit', '10bit', 'Unspecified']
 header = ['Filename', 'bitrate', 'bpp', 'PSNR_Y', 'PSNR_Average', 'SSIM_Y', 'SSIM_All', 'VMAF', 'XPSNR_Y', 'SSIMULACRA2', 'fps', 'Sec', 'CommandLine']
@@ -44,12 +40,3 @@ for BitDepth in BitDepth_array:
             for row in ave_value:
                 corrected_row = np.concatenate([empty,row,empty])
                 writer.writerow(corrected_row)
-        with open(DataSetName + '_benchmark_log/' + DataSetName + '_' + csv_name + '_(' + BitDepth + ').csv') as f:
-            h = next(csv.reader(f))
-            for c in csv.reader(f):
-                with open(DataSetName + '_benchmark_log/' + DataSetName + '_' + codec_name + '_(' + BitDepth + ').bddata', mode='a') as bddata:
-                    bddata.write('(\'' + codec_name + '\', ' + c[11] + ', \'' + csv_suffix + '\', 0, ' + c[1] + ', ' + c[7] + ', ' + c[3] + ', ' + c[5] + ', ' + c[8] + ', ' + c[9] + '),')
-
-for bddata_path in bddata_list:
-    with open(bddata_path , mode='a') as bddata:
-            bddata.write('\n')
