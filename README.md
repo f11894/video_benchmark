@@ -27,6 +27,7 @@ Example: video_benchmark.bat -codec x264 -i input.y4m -o output.mp4 -cmd "--crf 
                        SVT-HEVC
                        SVT-VP9
                        SVT-AV1
+                       SVT-AV2
                        VTM
                        VVenC
                        XVC
