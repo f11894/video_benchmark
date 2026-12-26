@@ -1,11 +1,10 @@
 # video_benchmark
-bat files that benchmark the performance of various encoders
 
-You can calculate PSNR, SSIM and VMAF scores and output them to csv to make a plot.  
-There is also an encoding speed measurement and an automatic multipath encoding function.  
+A collection of batch scripts for benchmarking the performance of various video encoders.
 
-If you want something newer than the included encoder binary, you can download it from this link.  
-https://github.com/f11894?tab=repositories&q=Build_Actions+&type=&language=&sort=
+You can calculate PSNR, SSIM, and VMAF scores, export the results to CSV files, and generate plots. The scripts also support encoding speed measurements and automatic multi-pass encoding.
+
+If you need newer versions of the encoder binaries included in this repository, you can download them from the [Build_Actions repositories](https://github.com/f11894?tab=repositories&q=Build_Actions&type=&language=&sort=).
 
 ### Usage
 
@@ -14,7 +13,7 @@ Example: video_benchmark.bat -codec x264 -i input.y4m -o output.mp4 -cmd "--crf 
 
   -i                   input video path
   -o                   output video path
-  -codec               the following encoders
+  -codec               supported encoders:
                        x264
                        x265
                        QSVEncC
@@ -33,25 +32,35 @@ Example: video_benchmark.bat -codec x264 -i input.y4m -o output.mp4 -cmd "--crf 
                        XVC
                        AVM
   -cmd                 encoder command line
-  -csvsuf              CSV file name suffix *optional
-  -encode-depth        encoding bit-depth (8 or 10) *optional
+  -csvsuf              CSV file name suffix (optional)
+  -encode-depth        encoding bit depth (8 or 10) (optional)
 ```
-The included preset bat provides more specific instructions.  
-Alternatively, drag and drop the video file into the preset bat.  
-After encoding, drag and drop the "benchmark_log" folder into plot.bat to make the plot.  
 
-How to calculate the average value of multiple files  
-1. Download and unzip the dataset, for example, objective-1-fast, from [here](https://media.xiph.org/video/derf/)  
-2. select all the y4m files in the objective-1-fast folder and convert them with any preset.  
-3. After all conversions are done, drop the objective-1-fast folder into csv_ave.bat and calculate the average value of csv  
-4. In the objective-1-fast folder, a folder called objective-1-fast_benchmark_log is created, so drop that folder into plot.bat to make a plot  
+For more detailed instructions, refer to the preset batch files included in the repository.
 
-How to calculate the BD-Rate  
-1. Install Anaconda and set the Python path to environment variables  
-2. Run "pip install Numpy matplotlib scipy" at the command prompt  
-3. Drag and drop the benchmark_log folder to bd_rate.bat if you want to compare multiple codecs, or drag and drop the .bddata file to bd_rate.bat if you want to compare each preset of a specific encoder  
-For more information about BD-Rate, see [this article](https://ottverse.com/what-is-bd-rate-bd-psnr-calculation-interpretation/).  
+Alternatively, you can simply drag and drop a video file onto a preset batch file to start encoding.
 
-### important point  
-If the fps of the video before encoding and the video after encoding are not aligned, the score such as SSIM will be measured abnormally low.  
-Use a constant frame rate for the source video, not a variable frame rate.  
+Once encoding is complete, drag and drop the `benchmark_log` folder onto `plot.bat` to generate plots.
+
+### Calculating Average Results for Multiple Files
+
+1. Download and extract a dataset, such as `objective-1-fast`, from [the Xiph video test sequences archive](https://media.xiph.org/video/derf/).
+2. Select all the Y4M files in the `objective-1-fast` folder and encode them using any preset.
+3. Once all files have been encoded, drag and drop the `objective-1-fast` folder onto `csv_ave.bat` to calculate the average results.
+4. A folder named `objective-1-fast_benchmark_log` will be created inside the `objective-1-fast` folder. Drag and drop this folder onto `plot.bat` to generate plots.
+
+### Calculating BD-Rate
+
+Compress the CSV files into a ZIP archive and ask an AI assistant, such as ChatGPT, to calculate the BD-Rate.
+
+For example, you can use the following prompt:
+
+"Calculate the BD-Rate using SVT-AV1 as the reference."
+
+For more information about BD-Rate, see [this article (Japanese)](https://qiita.com/saka1_p/items/971c95049416f034342d).
+
+### Notes
+
+If the frame rates of the source and encoded videos do not match, quality metrics such as SSIM may produce unusually low scores.
+
+Make sure your source videos use a constant frame rate (CFR), not a variable frame rate (VFR).
