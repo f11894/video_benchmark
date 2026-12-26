@@ -20,7 +20,7 @@
       }
     std::wcerr << ss.str().c_str() << L"\n" << std::endl;
     ss2 << L"\"" << ss.str().c_str() << L"\"";
-    _wsystem(ss2.str().c_str());
-    return 0;
+    int exitCode = _wsystem(ss2.str().c_str());
+    return exitCode;
   }
   
