@@ -51,11 +51,22 @@ Once encoding is complete, drag and drop the `benchmark_log` folder onto `plot.b
 
 ### Calculating BD-Rate
 
-Compress the CSV files into a ZIP archive and ask an AI assistant, such as ChatGPT, to calculate the BD-Rate.
+1. Run `bd_rate_gui.exe`.
+2. Select the parent folder containing the benchmark log folders. For example, if your folder structure looks like this, select the `LDV_test_sequence` folder:
 
-For example, you can use the following prompt:
+```text
+LDV_test_sequence/
+├── blue_sky_1080p25_benchmark_log/
+├── pedestrian_area_1080p25_benchmark_log/
+├── riverbed_1080p25_benchmark_log/
+├── rush_hour_1080p25_benchmark_log/
+├── station2_1080p25_benchmark_log/
+├── sunflower_1080p25_benchmark_log/
+└── tractor_1080p25_benchmark_log/
+```
 
-"Calculate the BD-Rate using SVT-AV1 as the reference."
+3. Click **Calculate BD-Rate** to calculate the results for all encoder configuration pairs.
+4. Click **Export PNG** to save the comparison images.
 
 For more information about BD-Rate, see [this article (Japanese)](https://qiita.com/saka1_p/items/971c95049416f034342d).
 
