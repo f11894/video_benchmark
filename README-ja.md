@@ -47,8 +47,20 @@ Example: video_benchmark.bat -codec x264 -i input.y4m -o output.mp4 -cmd "--crf 
 4. objective-1-fastフォルダ内にobjective-1-fast_benchmark_logというフォルダが作成されているので、そのフォルダをplot.batにドロップしてグラフを作成します  
 
 BD-Rateを算出したい場合  
-csvファイルをzipファイルに圧縮してChatGPTなどのAIに「SVT-AV1を基準にしたBD-Rateを算出してください」というふうにお願いしてください  
-BD-Rateについては[こちらの記事](https://qiita.com/saka1_p/items/971c95049416f034342d)を参照してください  
+1. bd_rate_gui.exeを起動します  
+2. このようなフォルダ構造になっている場合、親フォルダのLDV_test_sequenceを読み込みます  
+```
+LDV_test_sequence\
+├─blue_sky_1080p25_benchmark_log\
+├─pedestrian_area_1080p25_benchmark_log\
+├─riverbed_1080p25_benchmark_log\
+├─rush_hour_1080p25_benchmark_log\
+├─station2_1080p25_benchmark_log\
+├─sunflower_1080p25_benchmark_log\
+└─tractor_1080p25_benchmark_log\
+```
+3. Export PNGボタンを押して画像を保存します  
+BD-Rateについては[こちらの記事](https://qiita.com/saka1_p/items/971c95049416f034342d)を参照してください 
 
 ### 注意点  
 エンコード前の動画とエンコード後の動画のfpsが揃っていなかったりするとSSIMなどのスコアが異常に低く計測されてしまいます  
