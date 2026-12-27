@@ -150,7 +150,6 @@ def load_dataset(root_folder):
     warnings = []
 
     root_name = os.path.basename(os.path.normpath(root_folder))
-    aggregate_folder = root_name + "_benchmark_log"
 
     for folder_name in sorted(os.listdir(root_folder)):
 
@@ -160,9 +159,6 @@ def load_dataset(root_folder):
             continue
 
         if not folder_name.endswith("_benchmark_log"):
-            continue
-
-        if folder_name == aggregate_folder:
             continue
 
         video_name = folder_name[:-len("_benchmark_log")]
