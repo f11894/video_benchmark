@@ -47,8 +47,8 @@ Example: video_benchmark.bat -codec x264 -i input.y4m -o output.mp4 -cmd "--crf 
 4. objective-1-fastフォルダ内にobjective-1-fast_benchmark_logというフォルダが作成されているので、そのフォルダをplot.batにドロップしてグラフを作成します  
 
 BD-Rateを算出したい場合  
-1. bd_rate_gui.exeを起動します  
-2. このようなフォルダ構造になっている場合、親フォルダのLDV_test_sequenceを読み込みます  
+1. `bd_rate_gui.exe`を起動します  
+2. このようなフォルダ構造になっている場合、親フォルダの`LDV_test_sequence`を読み込みます  
 ```
 LDV_test_sequence\
 ├─blue_sky_1080p25_benchmark_log\
@@ -59,7 +59,9 @@ LDV_test_sequence\
 ├─sunflower_1080p25_benchmark_log\
 └─tractor_1080p25_benchmark_log\
 ```
-3. Export PNGボタンを押して画像を保存します  
+3. **Calculate BD-Rate**ボタンを押してBD-Rateを計算します
+4. **Export PNG**ボタンを押して画像を保存します  
+
 BD-Rateについては[こちらの記事](https://qiita.com/saka1_p/items/971c95049416f034342d)を参照してください 
 
 ### 注意点  
