@@ -50,7 +50,7 @@ jobs:
       - name: bd_rate_guiをEXE化
         shell: cmd
         run: |
-          python -m PyInstaller --noconfirm --clean --onefile --noconsole --name csv_ave --distpath build --workpath build\work --specpath build tools\bd_rate_gui.py
+          python -m PyInstaller --noconfirm --clean --onefile --noconsole --name bd_rate_gui --distpath build --workpath build\work --specpath build tools\bd_rate_gui.py
           if errorlevel 1 exit /b 1
 
       - name: ビルド成果物をアップロード
