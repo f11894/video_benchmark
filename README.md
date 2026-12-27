@@ -32,8 +32,8 @@ Example: video_benchmark.bat -codec x264 -i input.y4m -o output.mp4 -cmd "--crf 
                        XVC
                        AVM
   -cmd                 encoder command line
-  -csvsuf              CSV file name suffix (optional)
-  -encode-depth        encoding bit depth (8 or 10) (optional)
+  -csvsuf              CSV file name suffix *optional
+  -encode-depth        encoding bit-depth (8 or 10) *optional
 ```
 
 For more detailed instructions, refer to the preset batch files included in the repository.
