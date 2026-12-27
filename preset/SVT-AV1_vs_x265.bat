@@ -9,7 +9,7 @@ for %%a in (8,7) do (
 )
 set num=1
 for %%a in (medium,slow) do (
-   for /L %%i in (32,-2,18) do call %benchmark_bat% -codec x265 -i "%~1" -o "%~n1_x265_%%num%%_%%a_crf%%i.mp4" -cmd "--preset %%a --keyint 240 --crf %%i" -csvsuf %%num%%_%%a_crf
+   for /L %%i in (32,-2,18) do call %benchmark_bat% -codec x265 -i "%~1" -o "%~n1_x265_%%num%%_%%a_tunessim_crf%%i.mp4" -cmd "--preset %%a --tune tunessim --keyint 240 --crf %%i" -csvsuf %%num%%_%%a_tunessim_crf
    set /a num+=1
 )
 rem for /L %%i in (52,-5,17) do call %benchmark_bat% -codec SVT-AV1 -i "%~1" -o "%~n1_SVT-AV1_p8_2pass_crf%%i.mp4" -cmd "--preset 8 --pass 2 --keyint 240 --irefresh-type 2 --crf %%i" -csvsuf p8_2pass_crf
