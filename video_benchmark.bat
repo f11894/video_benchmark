@@ -272,6 +272,7 @@ find "Parsed_xpsnr" "%log_dir%%OutputVideoNoExt%_metric(%CompareBitDepth%)_log%p
 find "metric name=""vmaf""" "%log_dir%%OutputVideoNoExt%_vmaf(%CompareBitDepth%).xml">nul 2>&1 || set Metric_calculation=1
 if not exist "%log_dir%%OutputVideoNoExt%_vmaf(%CompareBitDepth%).xml" set Metric_calculation=1
 find "-----------SSIMULACRA2-----------" "%log_dir%%OutputVideoNoExt%_metric2(%CompareBitDepth%)_log%pass_orig%.txt">nul 2>&1 || set Metric_calculation=1
+find "-----------CVVDP-----------" "%log_dir%%OutputVideoNoExt%_metric3(%CompareBitDepth%)_log%pass_orig%.txt">nul 2>&1 || set Metric_calculation=1
 
 if not "%Metric_calculation%"=="1" goto FrameCount_check_skip
 rem 入力動画と出力動画のフレーム数が一致しているか調べる
@@ -287,8 +288,11 @@ if not "%FrameCount%"=="%FrameCount_CompareVideo%" (
 :FrameCount_check_skip
 
 set "vmaf_model_file=version=vmaf_v1.0.16_3d0h"
-if %Height% GTR 2000 set "vmaf_model_file=version=vmaf_v1.0.16_1d5h_2160"
-
+set "CVVDP_model_file=standard_fhd"
+if %Height% GTR 2000 (
+   set "vmaf_model_file=version=vmaf_v1.0.16_1d5h_2160"
+   set "CVVDP_model_file=standard_4k"
+)
 for %%i in (%ffmpeg_VMAF%) do set "vmaf_model_dir=%%~dpi\model"
 pushd %vmaf_model_dir%
 set ffmpeg_metric_option="ssim;[0:v][1:v]psnr;[0:v][1:v]libvmaf=model=%vmaf_model_file%:n_threads=%NUMBER_OF_PROCESSORS%:log_fmt=xml:log_path='%random32%_vmaf(%CompareBitDepth%).xml';[1:v][0:v]xpsnr"
@@ -303,6 +307,8 @@ if "%Metric_calculation%"=="1" if not "%enc_error%"=="1" (
    %view_args64% %FFVship% --source "%InputVideo%" --encoded %CompareVideo% >"%log_dir%%OutputVideoNoExt%_metric2(%CompareBitDepth%)_log%pass_orig%.txt" 2>&1 
    find "-----------SSIMULACRA2-----------" "%log_dir%%OutputVideoNoExt%_metric2(%CompareBitDepth%)_log%pass_orig%.txt">nul 2>&1 || %view_args64% %ffmpeg% -y -r %frame_rate% -i %CompareVideo% -vcodec libx264 -qp 0 "%movie_dir%%random32%_FFVshipTEMP.mp4" >>"%log_dir%%OutputVideoNoExt%_metric2(%CompareBitDepth%)_log%pass_orig%.txt" 2>&1 
    find "-----------SSIMULACRA2-----------" "%log_dir%%OutputVideoNoExt%_metric2(%CompareBitDepth%)_log%pass_orig%.txt">nul 2>&1 || %view_args64% %FFVship% --source "%InputVideo%" --encoded "%movie_dir%%random32%_FFVshipTEMP.mp4" >>"%log_dir%%OutputVideoNoExt%_metric2(%CompareBitDepth%)_log%pass_orig%.txt" 2>&1
+   %view_args64% %FFVship% --metric CVVDP --displayModel %CVVDP_model_file% --source "%InputVideo%" --encoded %CompareVideo% >"%log_dir%%OutputVideoNoExt%_metric3(%CompareBitDepth%)_log%pass_orig%.txt" 2>&1 
+   find "-----------CVVDP-----------" "%log_dir%%OutputVideoNoExt%_metric3(%CompareBitDepth%)_log%pass_orig%.txt">nul 2>&1 || %view_args64% %FFVship% --metric CVVDP --displayModel %CVVDP_model_file% --source "%InputVideo%" --encoded "%movie_dir%%random32%_FFVshipTEMP.mp4" >>"%log_dir%%OutputVideoNoExt%_metric3(%CompareBitDepth%)_log%pass_orig%.txt" 2>&1
 )
 if exist "%movie_dir%%random32%_FFVshipTEMP.mp4" del "%movie_dir%%random32%_FFVshipTEMP.mp4">nul
 if exist "%random32%_vmaf(%CompareBitDepth%).xml" move /Y "%random32%_vmaf(%CompareBitDepth%).xml" "%log_dir%%OutputVideoNoExt%_vmaf(%CompareBitDepth%).xml" >nul
@@ -310,6 +316,7 @@ find "metric name=""vmaf""" "%log_dir%%OutputVideoNoExt%_vmaf(%CompareBitDepth%)
 find "Parsed_ssim" "%log_dir%%OutputVideoNoExt%_metric(%CompareBitDepth%)_log%pass_orig%.txt">nul 2>&1 || set CompareError=1
 find "Parsed_xpsnr" "%log_dir%%OutputVideoNoExt%_metric(%CompareBitDepth%)_log%pass_orig%.txt">nul 2>&1 || set CompareError=1
 find "-----------SSIMULACRA2-----------" "%log_dir%%OutputVideoNoExt%_metric2(%CompareBitDepth%)_log%pass_orig%.txt">nul 2>&1 || set CompareError=1
+find "-----------CVVDP-----------" "%log_dir%%OutputVideoNoExt%_metric3(%CompareBitDepth%)_log%pass_orig%.txt">nul 2>&1 || set CompareError=1
 if "%CompareError%"=="1" if not "%enc_error%"=="1" (
    echo %MessageMetricCompareError%
    echo %date% %time%>>%error_log%
@@ -331,6 +338,7 @@ if not "%enc_error%"=="1" if not "%Compare_error%"=="1" (
    for /f "DELIMS=" %%i IN ('find "Parsed_psnr" "%OutputVideoNoExt%_metric(%CompareBitDepth%)_log%pass_orig%.txt"') DO SET "Parsed_psnr=%%i"
    for /f "tokens=6" %%i IN ('find "Parsed_xpsnr" "%OutputVideoNoExt%_metric(%CompareBitDepth%)_log%pass_orig%.txt"') DO SET "XPSNR_Y=%%i"
    for /f "tokens=3" %%i IN ('find "Average" "%OutputVideoNoExt%_metric2(%CompareBitDepth%)_log%pass_orig%.txt"') DO SET "SSIMULACRA2=%%i"
+   for /f "tokens=3" %%i IN ('find "Video Score" "%OutputVideoNoExt%_metric3(%CompareBitDepth%)_log%pass_orig%.txt"') DO SET "CVVDP=%%i"
 )
 if not "%enc_error%"=="1" if not "%Compare_error%"=="1" (
    for /f "tokens=5" %%i in ("%Parsed_ssim%") do set "SSIM_Y=%%i"
@@ -352,8 +360,8 @@ if not "%enc_error%"=="1" if not "%Compare_error%"=="1" (
    for /f "DELIMS=" %%i IN ('PowerShell "(%Filesize%*8)/(%Width%*%Height%*%FrameCount%)"') DO SET "bpp=%%i"
 )
 if not "%enc_error%"=="1" if not "%Compare_error%"=="1" (
-   if not exist "%InputVideoNoExt%_%CsvName%_(%CompareBitDepth%).csv" echo Filename,bitrate,bpp,PSNR_Y,PSNR_Average,SSIM_Y,SSIM_All,VMAF,XPSNR_Y,SSIMULACRA2,fps,Sec,CommandLine>"%InputVideoNoExt%_%CsvName%_(%CompareBitDepth%).csv"
-   echo "%OutputVideo%",%bitrate%,%bpp%,%PSNR_Y%,%PSNR_Average%,%SSIM_Y%,%SSIM_All%,%VMAF%,%XPSNR_Y%,%SSIMULACRA2%,%fps%,%Sec%,"%CommandLine_orig%"|%safetee% -a "%InputVideoNoExt%_%CsvName%_(%CompareBitDepth%).csv" >nul
+   if not exist "%InputVideoNoExt%_%CsvName%_(%CompareBitDepth%).csv" echo Filename,bitrate,bpp,PSNR_Y,PSNR_Average,SSIM_Y,SSIM_All,VMAF,XPSNR_Y,SSIMULACRA2,CVVDP,fps,Sec,CommandLine>"%InputVideoNoExt%_%CsvName%_(%CompareBitDepth%).csv"
+   echo "%OutputVideo%",%bitrate%,%bpp%,%PSNR_Y%,%PSNR_Average%,%SSIM_Y%,%SSIM_All%,%VMAF%,%XPSNR_Y%,%SSIMULACRA2%,%CVVDP%,%fps%,%Sec%,"%CommandLine_orig%"|%safetee% -a "%InputVideoNoExt%_%CsvName%_(%CompareBitDepth%).csv" >nul
 )
 
 copy /Y "%InputVideoNoExt%_%CsvName%_(%CompareBitDepth%).csv" "%TEMP%\temp_%random32%.txt">nul
@@ -371,6 +379,7 @@ if not "%enc_error%"=="1" if not "%Compare_error%"=="1" (
    echo VMAF                        : %VMAF% ^(%CompareBitDepth%^)
    echo XPSNR ^(Y^)                   : %XPSNR_Y% ^(%CompareBitDepth%^)
    echo SSIMULACRA2                 : %SSIMULACRA2%
+   echo CVVDP                       : %CVVDP%
    if not "%msec_total%"=="0" if not "%multipass%"=="1" call echo %MessageResultFPS%
    if not "%msec_total%"=="0" if "%multipass%"=="1" call echo %MessageResultFPSMultiPass%
    if not "%msec_total%"=="0" if not "%multipass%"=="1" call echo %MessageResultTime%

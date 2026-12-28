@@ -13,7 +13,7 @@ if not exist_dir:
 
 empty = ['']
 BitDepth_array = ['8bit', '10bit', 'Unspecified']
-header = ['Filename', 'bitrate', 'bpp', 'PSNR_Y', 'PSNR_Average', 'SSIM_Y', 'SSIM_All', 'VMAF', 'XPSNR_Y', 'SSIMULACRA2', 'fps', 'Sec', 'CommandLine']
+header = ['Filename', 'bitrate', 'bpp', 'PSNR_Y', 'PSNR_Average', 'SSIM_Y', 'SSIM_All', 'VMAF', 'XPSNR_Y', 'SSIMULACRA2', 'CVVDP', 'fps', 'Sec', 'CommandLine']
 files = os.listdir(sys.argv[1])
 files_dir = [f for f in files if os.path.isdir(os.path.join(sys.argv[1], f))]
 for BitDepth in BitDepth_array:
@@ -28,7 +28,7 @@ for BitDepth in BitDepth_array:
         sum_value = np.zeros(1)
         csv_list2 = glob.glob('*/*' + csv_name + '_(' + BitDepth + ').csv')
         for path in csv_list2:
-            data = np.loadtxt(path,comments='#' ,delimiter=',', skiprows=1, usecols=(1,2,3,4,5,6,7,8,9,10,11), encoding='utf-8')
+            data = np.loadtxt(path,comments='#' ,delimiter=',', skiprows=1, usecols=(1,2,3,4,5,6,7,8,9,10,11,12), encoding='utf-8')
             print('Import   ' + path)
             sum_value = sum_value + data
             csv_Num = csv_Num + 1

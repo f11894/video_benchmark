@@ -47,6 +47,7 @@ METRICS = [
     "VMAF",
     "XPSNR_Y",
     "SSIMULACRA2",
+    "CVVDP",
 ]
 
 BIT_DEPTH_PATTERN = re.compile(
