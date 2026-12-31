@@ -6,6 +6,7 @@ import re
 import os
 from matplotlib import rcParams
 import matplotlib.ticker
+from scipy.interpolate import PchipInterpolator
 from adjustText import adjust_text
 
 rcParams['font.family'] = 'sans-serif'
@@ -30,11 +31,35 @@ for BitDepth in BitDepth_array:
           csvFileExist = True
           codec_name = csv_name
           codec_name = csv_name.replace(input,'')
-          codec_name = re.sub('_' + '(.+)' + '_'  + '\(' + BitDepth + '\)\.csv','\\1',codec_name)
+          codec_name = re.sub('_' + '(.+)' + '_'  + '\\(' + BitDepth + '\\)\\.csv','\\\\1',codec_name)
           data = np.loadtxt(csv_name ,comments='#' ,dtype='float' ,delimiter=',',  skiprows=1, usecols=(1,2,3,4,5,6,7,8,9,10,11,12), encoding='utf-8')
           x_txt = data[:,0]
           y_txt = data[:,row]
-          plt.plot(x_txt,y_txt , label = codec_name , marker=markers[MNum])
+
+          # PCHIP requires strictly increasing x values. Sort the samples and
+          # average y values when multiple rows have the same bitrate.
+          valid = np.isfinite(x_txt) & np.isfinite(y_txt)
+          x = x_txt[valid]
+          y = y_txt[valid]
+          if len(x) > 0:
+              x_unique, inverse = np.unique(x, return_inverse=True)
+              y_sum = np.zeros(len(x_unique), dtype=float)
+              y_count = np.zeros(len(x_unique), dtype=int)
+              np.add.at(y_sum, inverse, y)
+              np.add.at(y_count, inverse, 1)
+              y_unique = y_sum / y_count
+
+              if len(x_unique) >= 2:
+                  x_smooth = np.linspace(x_unique[0], x_unique[-1], 300)
+                  y_smooth = PchipInterpolator(x_unique, y_unique)(x_smooth)
+                  line, = plt.plot(x_smooth, y_smooth, label=codec_name)
+                  plt.plot(x_unique, y_unique, linestyle='None',
+                           marker=markers[MNum], color=line.get_color(),
+                           label='_nolegend_')
+              else:
+                  plt.plot(x_unique, y_unique, label=codec_name,
+                           marker=markers[MNum])
+
           x_label.extend(x_txt)
           y_label.extend(y_txt)
           MNum = MNum + 1
