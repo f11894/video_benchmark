@@ -31,7 +31,7 @@ for BitDepth in BitDepth_array:
           csvFileExist = True
           codec_name = csv_name
           codec_name = csv_name.replace(input,'')
-          codec_name = re.sub('_' + '(.+)' + '_'  + '\\(' + BitDepth + '\\)\\.csv','\\\\1',codec_name)
+          codec_name = re.sub('_' + '(.+)' + '_'  + '\\(' + BitDepth + '\\)\\.csv','\1',codec_name)
           data = np.loadtxt(csv_name ,comments='#' ,dtype='float' ,delimiter=',',  skiprows=1, usecols=(1,2,3,4,5,6,7,8,9,10,11,12), encoding='utf-8')
           x_txt = data[:,0]
           y_txt = data[:,row]
