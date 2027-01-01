@@ -2,7 +2,7 @@
 for %%i in ("%~dp0.") do set benchmark_bat="%%~dpivideo_benchmark.bat"
 :loop
 if "%~1"=="" goto end
-for /L %%i in (34,-2,18) do call %benchmark_bat% -codec VVenC -i "%~1" -o "%~n1_VVenC_10bit_slower_q%%i.mp4" -cmd "--preset slower --threads 8 --InputBitDepth 10 --InternalBitDepth 10 --OutputBitDepth 10 --GOPSize 32 --IntraPeriod 256 --qpa 1 --QP %%i" -csvsuf 10bit_slower_q -encode-depth 10
+for /L %%i in (34,-2,18) do call %benchmark_bat% -codec VVenC -i "%~1" -o "%~n1_VVenC_10bit_slower_qpa1_q%%i.mp4" -cmd "--preset slower --threads 8 --InputBitDepth 10 --InternalBitDepth 10 --OutputBitDepth 10 --GOPSize 32 --IntraPeriod 256 --qpa 1 --QP %%i" -csvsuf 10bit_slower_qpa1_q -encode-depth 10
 
 for /L %%i in (52,-5,17) do call %benchmark_bat% -codec SVT-AV1 -i "%~1" -o "%~n1_SVT-AV1_10bit_p0_1pass_crf%%i.mp4" -cmd "--preset 0 --input-depth 10 --keyint 257 --irefresh-type 2 --crf %%i" -csvsuf 10bit_p0_1pass_crf -encode-depth 10
 
