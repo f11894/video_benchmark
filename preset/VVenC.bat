@@ -4,7 +4,7 @@ set ComparePixelFormat=-pix_fmt yuv420p10le
 :loop
 if "%~1"=="" goto end
 for %%a in (5,3,1) do (
-    for /L %%i in (52,-5,17) do call %benchmark_bat% -codec SVT-AV1 -i "%~1" -o "%~n1_SVT-AV1_10bit_p%%a_1pass_crf%%i.mp4" -cmd "--preset %%a --input-depth 10 --keyint 240 --irefresh-type 2 --crf %%i" -csvsuf 10bit_p%%a_1pass_crf -encode-depth 10
+    for /L %%i in (52,-5,17) do call %benchmark_bat% -codec SVT-AV1 -i "%~1" -o "%~n1_SVT-AV1_10bit_p%%a_1pass_crf%%i.mp4" -cmd "--preset %%a --input-depth 10 --keyint 257 --irefresh-type 2 --crf %%i" -csvsuf 10bit_p%%a_1pass_crf -encode-depth 10
 )
 set num=4
 for %%a in (slow, medium, fast, faster) do (
