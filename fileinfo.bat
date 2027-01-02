@@ -5,7 +5,6 @@ pushd "%~dp0tools\"
 FOR /f "DELIMS=" %%i IN ('.\ffprobe.exe -v error -select_streams v:0 -show_entries stream^=avg_frame_rate -of default^=noprint_wrappers^=1:nokey^=1 "%~1"') DO SET "frame_rate=%%i"
 FOR /f "tokens=1 DELIMS=/" %%i IN ("%frame_rate%") DO SET "frame_rate_num=%%i"
 FOR /f "tokens=2 DELIMS=/" %%i IN ("%frame_rate%") DO SET "frame_rate_denom=%%i"
-set frame_rate_mp4box=%frame_rate_num%
 set frame_rate_integer=%frame_rate_num%
 if "%frame_rate%"=="60000/1001" (
    set frame_rate_integer=60
