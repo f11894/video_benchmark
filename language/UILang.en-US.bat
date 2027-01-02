@@ -9,6 +9,7 @@ set "MessageArgumentErrorLine8=            -csvsuf        CSV name suffix       
 set "MessageArgumentErrorLine9=            -encode-depth  Encoding bit depth                       *optional"
 set "MessageInputVideoCheck=Checking information of input file"
 set "MessageInputVideoCheckError=Input file may not be a video"
+set "MessageInputVideoDurationError=Failed to retrieve the input file duration"
 set "MessageInputVideoInfoFileName=Input file                  : "%%InputVideo%%""
 set "MessageInputVideoInfoVideoSize=Video size                  : %%video_size%%"
 set "MessageInputVideoInfoFrameRate=Frame rate                  : %%frame_rate%%"

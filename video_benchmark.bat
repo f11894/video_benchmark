@@ -98,6 +98,12 @@ echo %MessageInputVideoCheck%
 
 call "%~dp0fileinfo.bat" "%InputVideo%"
 
+if "%Duration%"=="N/A" (
+   echo %MessageInputVideoDurationError%
+   echo.
+   timeout /t %wait%
+   goto input_error_skip
+)
 if "%Duration%"=="" if "%FrameCount%"=="" (
    echo %MessageInputVideoCheckError%
    echo.

@@ -9,6 +9,7 @@ set "MessageArgumentErrorLine8=            -csvsuf        CSV名サフィック�
 set "MessageArgumentErrorLine9=            -encode-depth  エンコードビット深度               *省略可能"
 set "MessageInputVideoCheck=入力ファイルの情報を調べています"
 set "MessageInputVideoCheckError=入力ファイルは動画ではない可能性があります"
+set "MessageInputVideoDurationError=入力ファイルの長さが取得できませんでした"
 set "MessageInputVideoInfoFileName=入力ファイル                : "%%InputVideo%%""
 set "MessageInputVideoInfoVideoSize=動画サイズ                  : %%video_size%%"
 set "MessageInputVideoInfoFrameRate=フレームレート              : %%frame_rate%%"
